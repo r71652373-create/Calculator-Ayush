@@ -1,0 +1,13 @@
+{
+  "background_color": "hsv(222, 53%, 15%)",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Calculator Ayush",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Calculator",
+  "start_url": "/",
+  "theme_color": "#101827",
+  "id": "calculator-ayush",
+  "description": "Calculator Ayush - A smart calculator with scientific functions, calculation history and currency converter."
+}
