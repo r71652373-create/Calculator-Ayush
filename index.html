@@ -3,35 +3,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
 <title>Calculator Ayush</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Calculator Ayush ❤️</h1>
-<div class="calculator">
-<input type="text" id="display" readonly>
-<div class="buttons">
-<button onclick="clearDisplay()">AC</button>
-<button onclick="deleteLast()">DEL</button>
-<button onclick="appendValue('%')">%</button>
-<button onclick="appendValue('/')">÷</button>
-<button onclick="appendValue('7')">7</button>
-<button onclick="appendValue('8')">8</button>
-<button onclick="appendValue('9')">9</button>
-<button onclick="appendValue('*')">×</button>
-<button onclick="appendValue('4')">4</button>
-<button onclick="appendValue('5')">5</button>
-<button onclick="appendValue('6')">6</button>
-<button onclick="appendValue('-')">−</button>
-<button onclick="appendValue('1')">1</button>
-<button onclick="appendValue('2')">2</button>
-<button onclick="appendValue('3')">3</button>
-<button onclick="appendValue('+')">+</button>
-<button onclick="appendValue('0')">0</button>
-<button onclick="appendValue('.')">.</button>
-<button onclick="calculate()">=</button>
+
+<div class="app">
+
+<header class="topbar">
+<div class="brand">
+<div class="brand-icon">🧮</div>
+<div>
+<h1>Calculator Ayush</h1>
+<p>Smart Calculator</p>
 </div>
 </div>
+<button id="themeToggle" class="theme-btn" aria-label="Change theme">🌙</button>
+</header>
+
+<nav class="tabs">
+<button class="tab active" data-tab="calculator">Calculator</button>
+<button class="tab" data-tab="history">History</button>
+<button class="tab" data-tab="currency">Currency</button>
+</nav>
+
+<main>
+
+<section id="calculator" class="panel active">
+<div class="calculator-card">
+
+<div class="calculator-heading">
+<div>
+<h2>Calculator</h2>
+<p>Calculate anything easily</p>
+</div>
+<span class="mode-label">SCIENTIFIC</span>
+</div>
+
+<div class="display-box">
+<div id="expression" class="expression">Ready to calculate</div>
+<div id="display" class="display">0</div>
+</div>
+
+<div class="scientific-grid">
+<button data-value="sin(">sin</button>
+<button data-value="cos(">cos</button>
+<button data-value="tan(">tan</button>
+<button data-value="sqrt(">√</button>
+<button data-value="log(">log</button>
+<button data-value="ln(">ln</button>
+<button data-value="(">(</button>
+<button data-value=")">)</button>
+<button data-value="pi">π</button>
+<button data-value="e">e</button>
+</div>
+
+<div class="keypad">
+<button class="utility" data-action="clear">AC</button>
+<button class="utility" data-action="delete">DEL</button>
+<button class="utility" data-value="%">%</button>
+<button class="operator" data-value="/">÷</button>
+
+<button data-value="7">7</button>
+<button data-value="8">8</button>
+<button data-value="9">9</button>
+<button class="operator" data-value="*">×</button>
+
+<button data-value="4">4</button>
+<button data-value="5">5</button>
+<button data-value="6">6</button>
+<button class="operator" data-value="-">−</button>
+
+<button data-value="1">1</button>
+<button data-value="2">2</button>
+<button data-value="3">3</button>
+<button class="operator" data-value="+">+</button>
+
+<button data-value="0" class="zero">0</button>
+<button data-value=".">.</button>
+<button class="equal" data-action="calculate">=</button>
+</div>
+
+</div>
+</section>
+
+<section id="history" class="panel">
+<div class="section-card">
+<div class="section-heading">
+<div>
+<h2>Calculation History</h2>
+<p>Your previous calculations</p>
+</div>
+<button id="clearHistory" class="small-btn">Clear All</button>
+</div>
+<div id="historyList" class="history-list">
+<p class="empty-message">No calculation history yet.</p>
+</div>
+</div>
+</section>
+
+<section id="currency" class="panel">
+<div class="section-card">
+<h2>Currency Converter</h2>
+<p class="section-subtitle">Convert currencies easily</p>
+
+<label for="amount">Amount</label>
+<input id="amount" type="number" value="1" min="0" placeholder="Enter amount">
+
+<div class="currency-row">
+<div>
+<label for="fromCurrency">From</label>
+<select id="fromCurrency">
+<option value="NPR">NPR - Nepalese Rupee</option>
+<option value="USD">USD - US Dollar</option>
+<option value="INR">INR - Indian Rupee</option>
+<option value="EUR">EUR - Euro</option>
+<option value="GBP">GBP - British Pound</option>
+<option value="JPY">JPY - Japanese Yen</option>
+<option value="AUD">AUD - Australian Dollar</option>
+<option value="CAD">CAD - Canadian Dollar</option>
+<option value="AED">AED - UAE Dirham</option>
+</select>
+</div>
+
+<button id="swapCurrency" class="swap-btn" aria-label="Swap currencies">⇄</button>
+
+<div>
+<label for="toCurrency">To</label>
+<select id="toCurrency">
+<option value="USD">USD - US Dollar</option>
+<option value="NPR">NPR - Nepalese Rupee</option>
+<option value="INR">INR - Indian Rupee</option>
+<option value="EUR">EUR - Euro</option>
+<option value="GBP">GBP - British Pound</option>
+<option value="JPY">JPY - Japanese Yen</option>
+<option value="AUD">AUD - Australian Dollar</option>
+<option value="CAD">CAD - Canadian Dollar</option>
+<option value="AED">AED - UAE Dirham</option>
+</select>
+</div>
+</div>
+
+<button id="convertCurrency" class="convert-btn">Convert Currency</button>
+
+<div id="conversionResult" class="conversion-result">
+<p>Converted Amount</p>
+<h2>0.00</h2>
+</div>
+
+<p id="exchangeStatus" class="status-message">Exchange rate will appear here.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>Made with by Ayush</p>
+</footer>
+
+</div>
+
 <script src="script.js"></script>
 </body>
 </html>
