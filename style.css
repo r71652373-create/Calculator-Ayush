@@ -1,7 +1,5 @@
 body {
-  margin: 0;
-  padding: 20px;
-  background: #101827;
+  background: #101828;
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
@@ -9,10 +7,45 @@ body {
 
 h1 {
   color: #00e5ff;
-  margin-top: 40px;
+  margin-top: 30px;
 }
 
-p {
-  color: #cccccc;
-  font-size: 18px;
+.calculator {
+  width: 300px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #243247;
+  border-radius: 20px;
+}
+
+#display {
+  width: 95%;
+  height: 60px;
+  font-size: 28px;
+  margin-bottom: 15px;
+  text-align: right;
+  border-radius: 10px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  height: 55px;
+  font-size: 22px;
+  border: none;
+  border-radius: 10px;
+  background: #344968;
+  color: white;
+}
+
+button:active {
+  background: #00bcd4;
+}
+
+.equal {
+  background: #00bcd4;
 }
