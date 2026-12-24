@@ -1,13 +1,29 @@
+
 {
-  "background_color": "hsv(222, 53%, 15%)",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "./",
   "name": "Calculator Ayush",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "Calculator",
-  "start_url": "/",
+  "short_name": "Calculator Ayush",
+  "description": "A smart calculator with scientific functions, calculation history and currency converter.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101827",
   "theme_color": "#101827",
-  "id": "calculator-ayush",
-  "description": "Calculator Ayush - A smart calculator with scientific functions, calculation history and currency converter."
+  "lang": "en",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./calculator_ayush_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./calculator_ayush_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
