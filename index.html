@@ -1,17 +1,16 @@
 <!DOCTYPE html>
 <html lang="ne">
 <head>
-<link rel="manifest" href="./manifest.json">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
+<meta name="description" content="Calculator Ayush Smart Calculator">
+<link rel="manifest" href="./manifest.json">
 <title>Calculator Ayush</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-
 <div class="app">
-
 <header class="topbar">
 <div class="brand">
 <div class="brand-icon">🧮</div>
@@ -20,20 +19,16 @@
 <p>Smart Calculator</p>
 </div>
 </div>
-<button id="themeToggle" class="theme-btn" aria-label="Change theme">🌙</button>
+<button id="themeToggle" class="theme-btn">🌙</button>
 </header>
-
 <nav class="tabs">
 <button class="tab active" data-tab="calculator">Calculator</button>
 <button class="tab" data-tab="history">History</button>
 <button class="tab" data-tab="currency">Currency</button>
 </nav>
-
 <main>
-
 <section id="calculator" class="panel active">
 <div class="calculator-card">
-
 <div class="calculator-heading">
 <div>
 <h2>Calculator</h2>
@@ -41,12 +36,10 @@
 </div>
 <span class="mode-label">SCIENTIFIC</span>
 </div>
-
 <div class="display-box">
 <div id="expression" class="expression">Ready to calculate</div>
 <div id="display" class="display">0</div>
 </div>
-
 <div class="scientific-grid">
 <button data-value="sin(">sin</button>
 <button data-value="cos(">cos</button>
@@ -59,36 +52,29 @@
 <button data-value="pi">π</button>
 <button data-value="e">e</button>
 </div>
-
 <div class="keypad">
 <button class="utility" data-action="clear">AC</button>
 <button class="utility" data-action="delete">DEL</button>
 <button class="utility" data-value="%">%</button>
 <button class="operator" data-value="/">÷</button>
-
 <button data-value="7">7</button>
 <button data-value="8">8</button>
 <button data-value="9">9</button>
 <button class="operator" data-value="*">×</button>
-
 <button data-value="4">4</button>
 <button data-value="5">5</button>
 <button data-value="6">6</button>
 <button class="operator" data-value="-">−</button>
-
 <button data-value="1">1</button>
 <button data-value="2">2</button>
 <button data-value="3">3</button>
 <button class="operator" data-value="+">+</button>
-
 <button data-value="0" class="zero">0</button>
 <button data-value=".">.</button>
 <button class="equal" data-action="calculate">=</button>
 </div>
-
 </div>
 </section>
-
 <section id="history" class="panel">
 <div class="section-card">
 <div class="section-heading">
@@ -103,15 +89,12 @@
 </div>
 </div>
 </section>
-
 <section id="currency" class="panel">
 <div class="section-card">
 <h2>Currency Converter</h2>
 <p class="section-subtitle">Convert currencies easily</p>
-
 <label for="amount">Amount</label>
-<input id="amount" type="number" value="1" min="0" placeholder="Enter amount">
-
+<input id="amount" type="number" value="1" min="0">
 <div class="currency-row">
 <div>
 <label for="fromCurrency">From</label>
@@ -127,9 +110,7 @@
 <option value="AED">AED - UAE Dirham</option>
 </select>
 </div>
-
-<button id="swapCurrency" class="swap-btn" aria-label="Swap currencies">⇄</button>
-
+<button id="swapCurrency" class="swap-btn">⇄</button>
 <div>
 <label for="toCurrency">To</label>
 <select id="toCurrency">
@@ -145,27 +126,26 @@
 </select>
 </div>
 </div>
-
 <button id="convertCurrency" class="convert-btn">Convert Currency</button>
-
 <div id="conversionResult" class="conversion-result">
 <p>Converted Amount</p>
 <h2>0.00</h2>
 </div>
-
 <p id="exchangeStatus" class="status-message">Exchange rate will appear here.</p>
 </div>
 </section>
-
 </main>
-
 <footer>
-<p>Made with by Ayush</p>
+<p>Made with ❤️ by Ayush</p>
 </footer>
-
 </div>
-
-<script src="script.js"></script>
-<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("./service-worker.js"); }); }</script>
+<script src="./script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+window.addEventListener("load", () => {
+navigator.serviceWorker.register("./service-worker.js");
+});
+}
+</script>
 </body>
 </html>
