@@ -1,12 +1,13 @@
-
-const CACHE_NAME = "calculator-ayush-v1";
+const CACHE_NAME = "calculator-ayush-v2";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
-  "./style.css",
+  "./styles.css",
   "./script.js",
-  "./manifest.json"
+  "./manifest.json",
+  "./calculator_ayush_icon_192.png",
+  "./calculator_ayush_icon_512-1.png"
 ];
 
 self.addEventListener("install", (event) => {
